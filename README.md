@@ -28,6 +28,7 @@ All content is in `src/data.ts`.
 | Projects and campaigns | `projects`; add `links: [{ label, href }]` for a button |
 | Jobs | `jobs` |
 | "What do you need?" choices | `needs` |
+| Ads section (steps, timeline, intro) | `ads` |
 | Process steps | `relay` |
 
 Photos are `public/people/<id>.webp` (1000×860, transparent, head about 500px tall and centred) and

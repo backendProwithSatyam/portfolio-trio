@@ -40,7 +40,7 @@ export function Experience() {
       <div className="wrap">
         <div className="section-head">
           <div>
-            <SectionLabel n="05">EXPERIENCE</SectionLabel>
+            <SectionLabel n="06">EXPERIENCE</SectionLabel>
             <h2 className="h2" data-reveal>
               Where we’ve
               <br />

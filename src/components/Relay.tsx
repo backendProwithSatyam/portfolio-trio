@@ -63,7 +63,7 @@ export function Relay() {
       <div className="wrap">
         <div className="section-head">
           <div>
-            <SectionLabel n="06">PROCESS</SectionLabel>
+            <SectionLabel n="07">PROCESS</SectionLabel>
             <h2 className="h2" data-reveal>
               Who does
               <br />

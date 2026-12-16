@@ -55,7 +55,7 @@ export function Work() {
       <div className="wrap">
         <div className="section-head">
           <div>
-            <SectionLabel n="04">WORK</SectionLabel>
+            <SectionLabel n="05">WORK</SectionLabel>
             <h2 className="h2" data-reveal>
               Projects &amp;
               <br />

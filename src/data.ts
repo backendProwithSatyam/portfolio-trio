@@ -84,19 +84,21 @@ export const members: Member[] = [
     name: 'Ritesh Pandey',
     first: 'Ritesh',
     verb: 'Grow',
-    role: 'Marketing Specialist',
+    role: 'Performance Marketing Specialist',
     line: 'Meta and Google campaigns that bring in leads worth calling.',
     bio: [
       'I’m a performance marketer. I plan and run Facebook, Instagram and Google campaigns, and use the data to decide what to scale and what to stop.',
+      'I started in SEO in 2021 and moved into paid ads in March 2023. I’ve run campaigns ever since, at three companies.',
       'At Aurum Analytica I generate real-estate leads: targeting by location, income and buyer intent, filtering out casual enquiries, and working with sales to see which leads turned into site visits.',
     ],
     tone: '#2fc47c',
     lift: 1,
     email: 'riteshpandey8847@gmail.com',
     skills: [
-      { title: 'Paid', items: ['Meta Ads', 'Google Ads', 'Audience targeting', 'Lead forms', 'Creative testing', 'Cost-per-lead tracking'] },
-      { title: 'Organic', items: ['SEO', 'Keyword research', 'Search Console', 'Google Business Profiles', 'Social media', 'WordPress'] },
-      { title: 'Channels & reporting', items: ['Google Analytics', 'WhatsApp marketing', 'Email marketing', 'Excel dashboards', 'Canva'] },
+      { title: 'Paid ads', items: ['Meta Ads', 'Facebook Ads', 'Instagram Ads', 'Google Ads', 'Campaign planning', 'Daily optimisation', 'Scaling campaigns'] },
+      { title: 'Targeting & leads', items: ['Location targeting', 'Income segments', 'Business profiles', 'Buyer intent', 'Conditional lead forms', 'Lead qualification', 'Audience testing', 'Creative testing'] },
+      { title: 'Measurement', items: ['Cost per lead (CPL)', 'DRR', 'Lead quality ratio', 'Google Analytics', 'Excel dashboards', 'Client reporting'] },
+      { title: 'SEO & channels', items: ['SEO', 'Keyword research', 'Search Console', 'Google Business Profiles', 'WordPress', 'Organic social', 'WhatsApp marketing', 'Email marketing', 'Canva'] },
     ],
     extra: [
       { title: 'Education', items: ['BSc, BBMKU Dhanbad (2016–2019)', 'Intermediate of Science, Jharkhand Board (2014–2016)'] },
@@ -111,7 +113,7 @@ export const stats: { value: string; unit?: string; label: string; who: MemberId
   { value: '3.8', unit: 'yrs', label: 'building Laravel products that teams use every day', who: 'satyam' },
   { value: '5+', label: 'apps live on the Play Store and App Store', who: 'ritik' },
   { value: '25%', label: 'more transactions after a checkout redesign', who: 'ritik' },
-  { value: '2021', label: 'the year our marketer started running campaigns and SEO', who: 'ritesh' },
+  { value: '3.7', unit: 'yrs', label: 'running paid ad campaigns back to back, at three companies', who: 'ritesh' },
 ]
 
 /* ------------------------------------------------------------------ brief */
@@ -125,7 +127,7 @@ export const needs: Need[] = [
     who: {
       satyam: 'Database, APIs, admin panel and the servers.',
       ritik: 'The app for Android and iOS, plus the delivery plan.',
-      ritesh: 'Launch campaigns on Meta and Google.',
+      ritesh: 'Launch campaigns on Meta and Google, with lead forms and daily tracking.',
     },
   },
   {
@@ -148,7 +150,7 @@ export const needs: Need[] = [
     id: 'leads',
     label: 'More leads',
     who: {
-      ritesh: 'Meta and Google campaigns, lead forms, cost-per-lead tracking.',
+      ritesh: 'Meta and Google campaigns, forms that filter casual enquiries, and cost per lead checked daily.',
       satyam: 'Landing pages wired straight into your CRM.',
     },
   },
@@ -169,6 +171,28 @@ export const needs: Need[] = [
     },
   },
 ]
+
+/* ------------------------------------------------------------------ ads */
+
+/** The section about paid campaigns. `months` sets how wide each job is on the timeline. */
+export const ads = {
+  who: 'ritesh' as MemberId,
+  lead: 'Ritesh has run paid campaigns back to back since March 2023. Today that means Meta and Google ads for real estate, judged on cost per lead and lead quality.',
+  steps: [
+    { id: 'target', label: 'Find the right buyers', body: 'Audiences are built from where people live, what they earn, what they do and how close they are to buying.' },
+    { id: 'test', label: 'Test, then scale', body: 'New audiences, creatives and locations run side by side. The ones that bring good leads get scaled.' },
+    { id: 'filter', label: 'Filter casual clicks', body: 'Conditional lead forms ask the next question based on the last answer, so sales hears from serious buyers and investors.' },
+    { id: 'measure', label: 'Check the cost daily', body: 'Cost per lead is read together with lead quality. A low cost means little if those leads never buy.' },
+    { id: 'learn', label: 'Ask sales what happened', body: 'Site visits and conversion feedback go back into the targeting, so the next round starts smarter.' },
+  ],
+  filters: ['Location', 'Income segment', 'Business profile', 'Buyer intent'],
+  timeline: [
+    { company: 'Online Strikers', what: 'SEO and websites', dates: 'Dec 2021 – Mar 2023', months: 15, paid: false },
+    { company: 'Payexel Solutions', what: 'Facebook and Instagram ads', dates: 'Mar – Aug 2023', months: 6, paid: true },
+    { company: 'The DGB Networks', what: 'Facebook and Instagram ads', dates: 'Sep 2023 – Sep 2024', months: 12, paid: true },
+    { company: 'Aurum Analytica', what: 'Meta and Google ads for real estate', dates: 'Sep 2024 – present', months: 27, paid: true },
+  ],
+}
 
 /* ------------------------------------------------------------------ work */
 
@@ -212,8 +236,8 @@ export const projects: Project[] = [
     title: 'Real-Estate Lead Generation',
     category: 'Campaigns · Aurum Analytica',
     summary: 'Meta and Google campaigns that bring in property buyers, with forms that filter serious enquiries from casual ones.',
-    features: ['Targeting by location, income and buyer intent', 'Conditional lead forms', 'Daily cost-per-lead monitoring', 'Lead quality reviewed with sales', 'Excel dashboards for clients'],
-    stack: ['Meta Ads', 'Google Ads', 'Lead forms', 'Excel'],
+    features: ['Meta and Google campaigns side by side', 'Targeting by location, income, business profile and buyer intent', 'Daily optimisation for cost per lead and DRR', 'Lead quality and site visits reviewed with sales'],
+    stack: ['Meta Ads', 'Google Ads', 'Conditional lead forms', 'Excel'],
     status: 'September 2024 to present',
   },
   {
@@ -225,6 +249,16 @@ export const projects: Project[] = [
     features: ['Live booking', 'Driver tracking on Google Maps', 'Ride history', 'Home services', 'Parcel delivery'],
     stack: ['Flutter', 'Dart', 'Socket.IO', 'Google Maps'],
     status: 'Released on the Play Store and App Store',
+  },
+  {
+    id: 'leadforms',
+    who: 'ritesh',
+    title: 'Lead Qualification Forms',
+    category: 'Lead quality · Aurum Analytica',
+    summary: 'Conditional lead forms for property campaigns. Each answer decides the next question, which separates serious buyers and investors from casual enquiries.',
+    features: ['Questions that change with each answer', 'Serious buyers and investors filtered early', 'Lead quality tracked with the sales team'],
+    stack: ['Conditional lead forms', 'Meta Ads', 'Google Ads'],
+    status: 'Part of current work at Aurum Analytica',
   },
   {
     id: 'web',
@@ -257,6 +291,16 @@ export const projects: Project[] = [
     status: 'Ongoing responsibility',
   },
   {
+    id: 'testing',
+    who: 'ritesh',
+    title: 'Audience & Creative Testing',
+    category: 'Testing · Aurum Analytica',
+    summary: 'Launching and testing new audiences, creatives and locations, then scaling the campaigns that improve lead results.',
+    features: ['New audiences', 'New creatives', 'New locations', 'Campaigns scaled on results'],
+    stack: ['Meta Ads', 'Google Ads'],
+    status: 'Part of current work at Aurum Analytica',
+  },
+  {
     id: 'thirdeye',
     who: 'ritik',
     title: 'Third Eye',
@@ -271,8 +315,8 @@ export const projects: Project[] = [
     who: 'ritesh',
     title: 'Facebook & Instagram Ads',
     category: 'Campaigns · The DGB Networks',
-    summary: 'A year of planning and managing Facebook and Instagram campaigns, with creative assets coordinated across the team.',
-    features: ['Campaign planning', 'Day-to-day ad management', 'Asset coordination'],
+    summary: 'A full year as the Facebook Ads Executive: planning and managing Facebook and Instagram campaigns, with every creative asset coordinated across the team.',
+    features: ['Campaign planning', 'Day-to-day ad management', 'Creative assets briefed and collected'],
     stack: ['Facebook Ads', 'Instagram Ads'],
     status: 'September 2023 to September 2024',
   },
@@ -327,12 +371,22 @@ export const projects: Project[] = [
     status: 'In development, growing skill',
   },
   {
+    id: 'dashboards',
+    who: 'ritesh',
+    title: 'Campaign Reports & Dashboards',
+    category: 'Reporting · Aurum Analytica',
+    summary: 'Campaign data turned into Excel reports and dashboards, used for internal tracking and client updates.',
+    features: ['Cost per lead, DRR and lead quality ratio', 'Dashboards for client updates', 'Campaign documentation', 'Data accuracy checks'],
+    stack: ['Excel', 'Meta Ads', 'Google Ads'],
+    status: 'Part of current work at Aurum Analytica',
+  },
+  {
     id: 'seo',
     who: 'ritesh',
-    title: 'SEO & Local Search',
+    title: 'SEO & Search Rankings',
     category: 'Organic · Online Strikers',
-    summary: 'Improving how clients show up in search: keyword research, site updates and Google Business profiles.',
-    features: ['Keyword research', 'Search Console reporting', 'Google Business profiles', 'WordPress sites'],
+    summary: 'Improving organic rankings and website traffic with keyword research, site updates and regular reporting.',
+    features: ['Keyword research', 'Search Console reporting', 'WordPress sites designed and managed', 'Basic technical improvements'],
     stack: ['SEO', 'Google Analytics', 'Search Console', 'WordPress'],
     status: 'December 2021 to March 2023',
   },
@@ -345,6 +399,16 @@ export const projects: Project[] = [
     features: ['Built for machine OEMs'],
     stack: ['Flutter', 'Dart'],
     status: 'Mobile app',
+  },
+  {
+    id: 'gbp',
+    who: 'ritesh',
+    title: 'Google Business Profiles',
+    category: 'Local search · Online Strikers',
+    summary: 'Creating and managing Google Business profiles for clients, alongside their websites and SEO.',
+    features: ['Profiles created for clients', 'Ongoing profile management', 'Keyword research for search visibility'],
+    stack: ['Google Business Profile', 'SEO', 'WordPress'],
+    status: 'December 2021 to March 2023',
   },
 ]
 
@@ -387,11 +451,13 @@ export const jobs: Job[] = [
     dates: 'Sep 2024 – present',
     now: true,
     points: [
-      'Runs Meta and Google campaigns that generate real-estate leads.',
-      'Targets by location, income segment, business profile and buyer intent.',
-      'Monitors campaigns daily to improve cost per lead and lead quality.',
-      'Works with the sales team on site visits and conversion feedback.',
-      'Tests new audiences, creatives and locations before scaling.',
+      'Manages and optimises Meta and Google campaigns that generate real-estate leads.',
+      'Plans targeting by location, income segment, business profile and buyer intent.',
+      'Monitors campaigns daily to improve cost per lead, DRR and lead quality ratio.',
+      'Builds conditional lead forms that filter serious buyers and investors.',
+      'Tests new audiences, creatives and locations, then scales the campaigns.',
+      'Works with sales on lead quality, site visits and conversion feedback.',
+      'Builds Excel reports and dashboards for the team and for client updates.',
     ],
   },
   {
@@ -412,7 +478,7 @@ export const jobs: Job[] = [
     role: 'Facebook Ads Executive',
     company: 'The DGB Networks Pvt. Ltd.',
     dates: 'Sep 2023 – Sep 2024',
-    points: ['Planned and managed Facebook and Instagram ads.', 'Coordinated with the team on every asset the campaigns needed.'],
+    points: ['A full year planning and managing Facebook and Instagram ads.', 'Coordinated with the team on every asset the campaigns needed.'],
   },
   {
     who: 'ritesh',
@@ -420,9 +486,10 @@ export const jobs: Job[] = [
     company: 'Payexel Solutions Pvt. Ltd.',
     dates: 'Mar 2023 – Aug 2023',
     points: [
-      'Managed Facebook and Instagram campaigns to generate leads.',
-      'Handled paid and organic social media.',
-      'Improved organic rankings with SEO and keyword research.',
+      'Managed Facebook and Instagram ad campaigns to reach target audiences and generate leads.',
+      'Handled social media, both paid and organic.',
+      'Worked on organic rankings and traffic with SEO and keyword research.',
+      'Tracked performance in Google Analytics and Search Console.',
       'Kept WordPress sites up to date and made creatives in Canva.',
     ],
   },
@@ -457,6 +524,7 @@ export const tools: { name: string; who: MemberId }[] = [
   { name: 'Flutter', who: 'ritik' },
   { name: 'Meta Ads', who: 'ritesh' },
   { name: 'MySQL', who: 'satyam' },
+  { name: 'Instagram Ads', who: 'ritesh' },
   { name: 'Firebase', who: 'ritik' },
   { name: 'Google Ads', who: 'ritesh' },
   { name: 'Nginx', who: 'satyam' },
@@ -464,5 +532,6 @@ export const tools: { name: string; who: MemberId }[] = [
   { name: 'Search Console', who: 'ritesh' },
   { name: 'AWS', who: 'satyam' },
   { name: 'Razorpay', who: 'ritik' },
+  { name: 'Google Analytics', who: 'ritesh' },
   { name: 'WordPress', who: 'ritesh' },
 ]

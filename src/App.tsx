@@ -4,6 +4,7 @@ import { Hero } from './components/Hero'
 import { Idea } from './components/Idea'
 import { Brief } from './components/Brief'
 import { Skills } from './components/Skills'
+import { Ads } from './components/Ads'
 import { Work } from './components/Work'
 import { Experience } from './components/Experience'
 import { Relay } from './components/Relay'
@@ -53,6 +54,7 @@ export function App() {
         <Idea />
         <Brief />
         <Skills />
+        <Ads />
         <Work />
         <Experience />
         <Relay />

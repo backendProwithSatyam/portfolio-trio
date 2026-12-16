@@ -115,7 +115,7 @@ export function Contact() {
     <section id="contact" className="section">
       <div className="wrap contact-grid">
         <div>
-          <SectionLabel n="07">CONTACT</SectionLabel>
+          <SectionLabel n="08">CONTACT</SectionLabel>
           <h2 className="talk" data-reveal>
             Let’s talk.
           </h2>

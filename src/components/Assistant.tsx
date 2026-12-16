@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, X } from 'lucide-react'
-import { byId, jobs, members, projects, relay, team, type Member, type MemberId } from '../data'
+import { ads, byId, jobs, members, projects, relay, team, type Member, type MemberId } from '../data'
 import { emit, onAppEvent, scrollToTarget } from '../lib/scroll'
 import { Face } from './Portrait'
 
@@ -21,7 +21,7 @@ const AREAS: Record<MemberId, string[]> = {
 const VAGUE = new Set(['apps', 'google', 'mobile', 'business', 'local', 'search', 'facebook', 'instagram', 'lead', 'social', 'platform', 'management'])
 
 /** Skill words that don't identify a skill on their own ("Third-party APIs", "Next.js (growing)"). */
-const FILLER = new Set(['and', 'apps', 'auth', 'based', 'access', 'working', 'growing', 'third', 'party', 'push', 'media', 'role', 'jobs', 'clean', 'google', 'social', 'lead', 'marketing', 'testing', 'per', 'cost', 'client', 'email', 'business'])
+const FILLER = new Set(['and', 'apps', 'auth', 'based', 'access', 'working', 'growing', 'third', 'party', 'push', 'media', 'role', 'jobs', 'clean', 'google', 'social', 'lead', 'marketing', 'testing', 'per', 'cost', 'client', 'email', 'business', 'run', 'daily', 'quality', 'campaign', 'profiles', 'planning', 'location', 'reporting'])
 const skillWords = (s: string) => lower(s).split(/[^a-z0-9.+#]+/).filter((w) => w.length > 2 && !FILLER.has(w))
 
 /** Scripted: matches keywords against the site's own data. No model, no network calls. */
@@ -64,6 +64,10 @@ function answer(raw: string): Msg {
   if (has('experience', 'years', 'company', 'career', 'jobs')) {
     const now = jobs.filter((j) => j.now).map((j) => `${byId[j.who].first}: ${j.role}, ${j.company}`)
     return { from: 'bot', who: everyone, text: now.join('\n'), action: goTo('See every role', '#experience') }
+  }
+  if (has('ads', 'ad', 'campaign', 'campaigns', 'cpl')) {
+    const m = byId[ads.who]
+    return { from: 'bot', who: [m.id], text: ads.lead, action: goTo('See how the ads work', '#ads') }
   }
   const skilled = members
     .map((m) => ({ m, hits: m.skills.flatMap((g) => g.items).filter((s) => skillWords(s).some((w) => words.includes(w))) }))
